@@ -6,8 +6,9 @@ services:
   agent:
     build: ./agent
     ports:
-      # The Inspector's web page. It is published here because the Inspector
-      # shares this container's network (see below).
+      # This port serves the INSPECTOR's web page, not the agent.
+      # The Inspector shares this container's network (see below),
+      # so its port has to be published here.
       - "127.0.0.1:8080:8080"
 
   inspector:
