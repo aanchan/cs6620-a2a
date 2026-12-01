@@ -1,0 +1,20 @@
+# Topic 13, Exercise 2: the Hello World A2A agent and the A2A Inspector.
+# Start both with:  docker compose up --build
+# Stop both with:   Ctrl+C, then  docker compose down
+
+services:
+  agent:
+    build: ./agent
+    ports:
+      # The Inspector's web page. It is published here because the Inspector
+      # shares this container's network (see below).
+      - "127.0.0.1:8080:8080"
+
+  inspector:
+    # The A2A Inspector, built from a pinned, tested commit.
+    build: https://github.com/a2aproject/a2a-inspector.git#af596c541b85392db6cbf9abe099f97b707a5fb9
+    # Share the agent's network, so the agent is at http://127.0.0.1:9999
+    # from inside the Inspector.
+    network_mode: "service:agent"
+    depends_on:
+      - agent
