@@ -1,0 +1,244 @@
+{
+  "_about": "CS 6620 Topic 13, Exercise 2 offline trace. REAL capture from the A2A Hello World sample agent.",
+  "captured_at_utc": "2026-12-14T21:54:02Z",
+  "agent": {
+    "repo": "https://github.com/a2aproject/a2a-samples",
+    "commit": "81e5f1bec7f6e47ff3e48ad4c3d405479337e002",
+    "path": "samples/python/agents/helloworld",
+    "a2a_sdk": "1.1.0",
+    "address": "http://127.0.0.1:9999"
+  },
+  "how_captured": "Sent directly over HTTP with a small script, not through the A2A Inspector. These are standard A2A 1.0 JSON-RPC SendMessage requests, the same kind the Inspector sends. Each message started a new conversation (no contextId sent). The Inspector's own Validation results are not part of this trace.",
+  "agent_card": {
+    "request": {
+      "method": "GET",
+      "url": "http://127.0.0.1:9999/.well-known/agent-card.json"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "name": "Hello World Agent",
+        "description": "Just a hello world agent",
+        "supportedInterfaces": [
+          {
+            "url": "http://127.0.0.1:9999",
+            "protocolBinding": "JSONRPC",
+            "protocolVersion": "1.0"
+          }
+        ],
+        "version": "0.0.1",
+        "capabilities": {
+          "streaming": true,
+          "extendedAgentCard": true
+        },
+        "defaultInputModes": [
+          "text/plain"
+        ],
+        "defaultOutputModes": [
+          "text/plain"
+        ],
+        "skills": [
+          {
+            "id": "echo_bot",
+            "name": "Echo Bot",
+            "description": "An example agent that acknowledges client request and responds with a \"Hello World\" message.",
+            "tags": [
+              "a2a",
+              "echo-example"
+            ],
+            "examples": [
+              "hi",
+              "how are you"
+            ],
+            "inputModes": [
+              "text/plain"
+            ],
+            "outputModes": [
+              "text/plain"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "agent_card_old_path_check": {
+    "path": "/.well-known/agent.json",
+    "status": 404
+  },
+  "exchanges": [
+    {
+      "label": "In-scope message (matches the echo_bot skill)",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:9999/",
+        "headers": {
+          "Content-Type": "application/json",
+          "A2A-Version": "1.0"
+        },
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "SendMessage",
+          "params": {
+            "message": {
+              "messageId": "b3ddcdc7-d41f-4764-8cc0-ec690e7b42b8",
+              "role": "ROLE_USER",
+              "parts": [
+                {
+                  "text": "hi"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "result": {
+            "task": {
+              "id": "2fd872ed-51ad-4b95-9ce6-59d00fca38ab",
+              "contextId": "03de70b9-b5d5-447f-a3c7-dbd0e98cc215",
+              "status": {
+                "state": "TASK_STATE_COMPLETED",
+                "message": {
+                  "messageId": "da3bbc3d-969b-43a3-9464-2e37217c9591",
+                  "role": "ROLE_AGENT",
+                  "parts": [
+                    {
+                      "text": "Request is completed!"
+                    }
+                  ]
+                },
+                "timestamp": "2026-12-14T21:54:02.425953Z"
+              },
+              "artifacts": [
+                {
+                  "artifactId": "7a82748b-2523-4cf8-98a7-86b37d575f11",
+                  "parts": [
+                    {
+                      "text": "Hello, World! I have received your request (hi)",
+                      "mediaType": "text/plain"
+                    }
+                  ]
+                }
+              ],
+              "history": [
+                {
+                  "messageId": "b3ddcdc7-d41f-4764-8cc0-ec690e7b42b8",
+                  "contextId": "03de70b9-b5d5-447f-a3c7-dbd0e98cc215",
+                  "taskId": "2fd872ed-51ad-4b95-9ce6-59d00fca38ab",
+                  "role": "ROLE_USER",
+                  "parts": [
+                    {
+                      "text": "hi"
+                    }
+                  ]
+                },
+                {
+                  "messageId": "906cfec7-1093-48c6-8531-1c985cbb6a62",
+                  "role": "ROLE_AGENT",
+                  "parts": [
+                    {
+                      "text": "Processing request..."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "id": 1,
+          "jsonrpc": "2.0"
+        }
+      }
+    },
+    {
+      "label": "Unrelated message, fresh conversation",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:9999/",
+        "headers": {
+          "Content-Type": "application/json",
+          "A2A-Version": "1.0"
+        },
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 2,
+          "method": "SendMessage",
+          "params": {
+            "message": {
+              "messageId": "58f1e1f6-d554-4be5-bd12-f3d905b0fa1a",
+              "role": "ROLE_USER",
+              "parts": [
+                {
+                  "text": "What is the capital of France?"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "result": {
+            "task": {
+              "id": "69180258-64e0-4e66-9a20-d6cc6a089f0c",
+              "contextId": "d94789b5-b502-4a0e-8552-f3ea35a47d2e",
+              "status": {
+                "state": "TASK_STATE_COMPLETED",
+                "message": {
+                  "messageId": "f5534131-b6a4-4d4d-969e-41417b25fa2d",
+                  "role": "ROLE_AGENT",
+                  "parts": [
+                    {
+                      "text": "Request is completed!"
+                    }
+                  ]
+                },
+                "timestamp": "2026-12-14T21:54:02.429221Z"
+              },
+              "artifacts": [
+                {
+                  "artifactId": "9fe49ff0-7ee3-41ce-9044-1bdb4a624836",
+                  "parts": [
+                    {
+                      "text": "Hello, World! I have received your request (What is the capital of France?)",
+                      "mediaType": "text/plain"
+                    }
+                  ]
+                }
+              ],
+              "history": [
+                {
+                  "messageId": "58f1e1f6-d554-4be5-bd12-f3d905b0fa1a",
+                  "contextId": "d94789b5-b502-4a0e-8552-f3ea35a47d2e",
+                  "taskId": "69180258-64e0-4e66-9a20-d6cc6a089f0c",
+                  "role": "ROLE_USER",
+                  "parts": [
+                    {
+                      "text": "What is the capital of France?"
+                    }
+                  ]
+                },
+                {
+                  "messageId": "218a4112-64d5-4df7-b13d-a41644c03a00",
+                  "role": "ROLE_AGENT",
+                  "parts": [
+                    {
+                      "text": "Processing request..."
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "id": 2,
+          "jsonrpc": "2.0"
+        }
+      }
+    }
+  ]
+}
